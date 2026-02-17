@@ -98,6 +98,55 @@ async def get_status_checks():
     
     return status_checks
 
+# Form Submission Endpoints
+@api_router.post("/book-session")
+async def book_session(input: BookSessionInput):
+    try:
+        doc = input.model_dump()
+        doc['id'] = str(uuid.uuid4())
+        doc['submitted_at'] = datetime.now(timezone.utc).isoformat()
+        await db.session_bookings.insert_one(doc)
+        return {"success": True, "message": "Session booked successfully!"}
+    except Exception as e:
+        logger.error(f"Error booking session: {e}")
+        return {"success": False, "message": "Failed to book session. Please try again."}
+
+@api_router.post("/volunteer")
+async def submit_volunteer(input: VolunteerInput):
+    try:
+        doc = input.model_dump()
+        doc['id'] = str(uuid.uuid4())
+        doc['submitted_at'] = datetime.now(timezone.utc).isoformat()
+        await db.volunteer_applications.insert_one(doc)
+        return {"success": True, "message": "Volunteer application submitted successfully!"}
+    except Exception as e:
+        logger.error(f"Error submitting volunteer application: {e}")
+        return {"success": False, "message": "Failed to submit application. Please try again."}
+
+@api_router.post("/contact")
+async def submit_contact(input: ContactInput):
+    try:
+        doc = input.model_dump()
+        doc['id'] = str(uuid.uuid4())
+        doc['submitted_at'] = datetime.now(timezone.utc).isoformat()
+        await db.contact_messages.insert_one(doc)
+        return {"success": True, "message": "Message sent successfully! We'll get back to you soon."}
+    except Exception as e:
+        logger.error(f"Error submitting contact form: {e}")
+        return {"success": False, "message": "Failed to send message. Please try again."}
+
+@api_router.post("/career-application")
+async def submit_career_application(input: CareerApplicationInput):
+    try:
+        doc = input.model_dump()
+        doc['id'] = str(uuid.uuid4())
+        doc['submitted_at'] = datetime.now(timezone.utc).isoformat()
+        await db.career_applications.insert_one(doc)
+        return {"success": True, "message": "Application submitted successfully!"}
+    except Exception as e:
+        logger.error(f"Error submitting career application: {e}")
+        return {"success": False, "message": "Failed to submit application. Please try again."}
+
 # Include the router in the main app
 app.include_router(api_router)
 
