@@ -6,6 +6,7 @@ import { SkeletonLoader, EmptyState } from "@/components/shared";
 import { BookSessionForm, VolunteerForm, ContactForm, CareerApplicationForm } from "@/components/forms";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -38,7 +39,7 @@ const Home = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b">
+      <header className="border-b bg-gradient-to-r from-blue-600 to-purple-600">
         <div className="container mx-auto px-4 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -53,7 +54,7 @@ const Home = () => {
                   className="h-10 w-10 rounded"
                 />
               </a>
-              <h1 className="text-2xl font-bold">Skeleton & Empty State Demo</h1>
+              <h1 className="text-2xl font-bold text-white">Form Validation Demo</h1>
             </div>
           </div>
         </div>
@@ -61,36 +62,58 @@ const Home = () => {
 
       <main className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h2 className="text-xl font-semibold mb-4">Component Demonstrations</h2>
-          <p className="text-muted-foreground mb-6">
-            These reusable components can be integrated into Blogs, Events, Sessions, and Admin pages.
-          </p>
-          
-          <div className="flex gap-3 mb-8">
-            <Button 
-              onClick={handleLoadingDemo} 
-              variant="default"
-              data-testid="demo-loading-button"
-            >
-              {isLoading ? "Loading..." : "Demo Skeleton Loaders"}
-            </Button>
-            <Button 
-              onClick={handleEmptyStateDemo} 
-              variant="outline"
-              data-testid="demo-empty-button"
-            >
-              {showEmpty ? "Hide" : "Demo"} Empty States
-            </Button>
-          </div>
+          <Card className="bg-blue-50 border-blue-200">
+            <CardHeader>
+              <CardTitle>✅ All Forms with Inline Validation</CardTitle>
+              <CardDescription className="text-base">
+                All forms feature lightweight, custom validation without third-party libraries. Try submitting empty forms or invalid data to see the validation in action!
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ul className="space-y-2 text-sm">
+                <li>✓ <strong>Required field validation</strong> - All mandatory fields are checked</li>
+                <li>✓ <strong>Email format validation</strong> - Valid email patterns required</li>
+                <li>✓ <strong>Phone number validation</strong> - Accepts 10-15 digit phone numbers</li>
+                <li>✓ <strong>Min/Max length validation</strong> - Character limits enforced</li>
+                <li>✓ <strong>Real-time error feedback</strong> - Errors appear on blur</li>
+                <li>✓ <strong>Disabled submit during processing</strong> - Prevents duplicate submissions</li>
+                <li>✓ <strong>Success/Error messages</strong> - Clear feedback after submission</li>
+              </ul>
+            </CardContent>
+          </Card>
         </div>
 
-        <Tabs defaultValue="card" className="w-full">
-          <TabsList className="mb-6">
-            <TabsTrigger value="card">Card Variant</TabsTrigger>
-            <TabsTrigger value="list">List Variant</TabsTrigger>
-            <TabsTrigger value="table">Table Variant</TabsTrigger>
-            <TabsTrigger value="form">Form Variant</TabsTrigger>
+        <Tabs defaultValue="book-session" className="w-full">
+          <TabsList className="mb-6 grid w-full grid-cols-4">
+            <TabsTrigger value="book-session">Book Session</TabsTrigger>
+            <TabsTrigger value="volunteer">Volunteer</TabsTrigger>
+            <TabsTrigger value="contact">Contact Us</TabsTrigger>
+            <TabsTrigger value="career">Careers</TabsTrigger>
           </TabsList>
+
+          <TabsContent value="book-session" className="space-y-6">
+            <div className="max-w-2xl mx-auto">
+              <BookSessionForm />
+            </div>
+          </TabsContent>
+
+          <TabsContent value="volunteer" className="space-y-6">
+            <div className="max-w-2xl mx-auto">
+              <VolunteerForm />
+            </div>
+          </TabsContent>
+
+          <TabsContent value="contact" className="space-y-6">
+            <div className="max-w-2xl mx-auto">
+              <ContactForm />
+            </div>
+          </TabsContent>
+
+          <TabsContent value="career" className="space-y-6">
+            <div className="max-w-2xl mx-auto">
+              <CareerApplicationForm />
+            </div>
+          </TabsContent>
 
           <TabsContent value="card" className="space-y-6">
             <div>
