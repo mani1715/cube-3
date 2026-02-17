@@ -37,6 +37,38 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+# Form Models
+class BookSessionInput(BaseModel):
+    name: str
+    email: str
+    phone: str
+    date: str
+    time: str
+    notes: str = ""
+
+class VolunteerInput(BaseModel):
+    name: str
+    email: str
+    phone: str
+    skills: str
+    availability: str
+    message: str = ""
+
+class ContactInput(BaseModel):
+    name: str
+    email: str
+    subject: str
+    message: str
+
+class CareerApplicationInput(BaseModel):
+    name: str
+    email: str
+    phone: str
+    position: str
+    experience: str
+    resume_url: str = ""
+    cover_letter: str = ""
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
