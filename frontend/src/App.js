@@ -7,9 +7,15 @@ import { BookSessionForm, VolunteerForm, ContactForm, CareerApplicationForm } fr
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { ErrorBoundary, OfflineDetector } from "@/components/error";
+import { Toaster } from "sonner";
+import { setupAxiosInterceptors } from "@/utils/apiErrorHandler";
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
+
+// Setup global axios error handling
+setupAxiosInterceptors(axios);
 
 const Home = () => {
   const [isLoading, setIsLoading] = useState(false);
