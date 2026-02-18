@@ -7,8 +7,8 @@ from datetime import datetime
 
 class BackendAPITester:
     def __init__(self):
-        # Use the same URL that frontend uses
-        self.base_url = "https://gaming-5.preview.emergentagent.com/api"
+        # Use local backend URL since external routing may not be ready
+        self.base_url = "http://localhost:8001/api"
         self.test_results = {}
         
     async def make_request(self, method: str, endpoint: str, data: Dict[Any, Any] = None) -> Dict[str, Any]:
