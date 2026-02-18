@@ -94,11 +94,12 @@ const Home = () => {
         </div>
 
         <Tabs defaultValue="book-session" className="w-full">
-          <TabsList className="mb-6 grid w-full grid-cols-4">
+          <TabsList className="mb-6 grid w-full grid-cols-5">
             <TabsTrigger value="book-session">Book Session</TabsTrigger>
             <TabsTrigger value="volunteer">Volunteer</TabsTrigger>
             <TabsTrigger value="contact">Contact Us</TabsTrigger>
             <TabsTrigger value="career">Careers</TabsTrigger>
+            <TabsTrigger value="error-testing">Error Testing</TabsTrigger>
           </TabsList>
 
           <TabsContent value="book-session" className="space-y-6">
@@ -122,6 +123,12 @@ const Home = () => {
           <TabsContent value="career" className="space-y-6">
             <div className="max-w-2xl mx-auto">
               <CareerApplicationForm />
+            </div>
+          </TabsContent>
+
+          <TabsContent value="error-testing" className="space-y-6">
+            <div className="max-w-3xl mx-auto">
+              <ErrorTestingDemo />
             </div>
           </TabsContent>
 
