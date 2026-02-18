@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import axios from 'axios';
+import { toast } from 'sonner';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -34,6 +35,10 @@ export function BookSessionForm() {
     if (!response.data.success) {
       throw new Error(response.data.message);
     }
+    // Show success toast
+    toast.success('Session booked successfully!', {
+      description: 'We will contact you shortly to confirm your booking.',
+    });
   };
 
   const {
