@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ErrorBoundary, OfflineDetector } from "@/components/error";
+import { ErrorTestingDemo } from "@/components/ErrorTestingDemo";
 import { Toaster } from "sonner";
 import { setupAxiosInterceptors } from "@/utils/apiErrorHandler";
 
