@@ -70,9 +70,10 @@ const Home = () => {
         <div className="mb-8">
           <Card className="bg-blue-50 border-blue-200">
             <CardHeader>
-              <CardTitle>✅ All Forms with Inline Validation</CardTitle>
+              <CardTitle>✅ All Forms with Inline Validation + Global Error Handling</CardTitle>
               <CardDescription className="text-base">
-                All forms feature lightweight, custom validation without third-party libraries. Try submitting empty forms or invalid data to see the validation in action!
+                All forms feature lightweight, custom validation without third-party libraries. 
+                <strong className="block mt-2">🛡️ NEW: Global error handling is now active!</strong>
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -84,6 +85,9 @@ const Home = () => {
                 <li>✓ <strong>Real-time error feedback</strong> - Errors appear on blur</li>
                 <li>✓ <strong>Disabled submit during processing</strong> - Prevents duplicate submissions</li>
                 <li>✓ <strong>Success/Error messages</strong> - Clear feedback after submission</li>
+                <li className="text-green-700">🆕 <strong>Global error boundary</strong> - Catches unexpected React errors</li>
+                <li className="text-green-700">🆕 <strong>Network error handling</strong> - Graceful API failure messages</li>
+                <li className="text-green-700">🆕 <strong>Offline detection</strong> - Shows banner when connection is lost</li>
               </ul>
             </CardContent>
           </Card>
