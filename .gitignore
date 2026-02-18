@@ -31,7 +31,16 @@ dist/
 dist
 
 # Environment files (comprehensive coverage)
-
+.env
+.env.local
+.env.development
+.env.production
+.env.test
+.env*.local
+backend/.env
+frontend/.env
+**/**.env
+*.env
 *token.json*
 *credentials.json*
 
